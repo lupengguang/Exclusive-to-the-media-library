@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绘画资源全集 · 238 个站点与仓库</title>
+<meta name="description" content="238 个绘画资源站点与开源仓库，按软件工具、素材图库、其他三大板块与 14 个细类整理，附下载路径与授权说明。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2325d0a0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#08090b; --bg2:#0c0e11; --panel:#101317;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --ink:#eceff1; --dim:#8d959d; --dim2:#646c74;
+    --green:#25d0a0; --amber:#f0b64a; --violet:#8f8cf0;
+    --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; line-height:1.6;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%,rgba(37,208,160,.10),transparent 60%),
+      radial-gradient(700px 420px at 92% 0%,rgba(240,182,74,.07),transparent 62%);
+    background-repeat:no-repeat;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(37,208,160,.28)}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+
+  /* ---------- 顶栏 ---------- */
+  .top{position:sticky;top:0;z-index:40;backdrop-filter:blur(20px) saturate(140%);
+    background:rgba(8,9,11,.82);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+  .brand i{width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+  .brand small{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+  .tabs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+  .tabs button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 14px;border-radius:7px;color:var(--dim);transition:.2s}
+  .tabs button.on{background:var(--ink);color:#08090b;font-weight:600}
+  .search{margin-left:auto;position:relative;flex:1 1 240px;max-width:330px}
+  .search input{width:100%;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:9px;
+    color:var(--ink);font-family:var(--sans);font-size:13px;padding:8px 40px 8px 33px;outline:none;transition:.2s}
+  .search input:focus{border-color:rgba(37,208,160,.55);background:rgba(37,208,160,.05)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--dim2);fill:none;stroke-width:2}
+  .search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;
+    color:var(--dim2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+  /* ---------- 首屏 ---------- */
+  header.hero{padding:74px 0 40px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+  h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:680}
+  h1 em{font-style:normal;color:var(--dim2)}
+  .lede{margin-top:20px;max-width:640px;color:var(--dim);font-size:14.5px}
+  .stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em}
+  .stat span{font-size:11px;color:var(--dim2);letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono)}
+
+  /* ---------- 筛选 ---------- */
+  .filterbar{position:sticky;top:57px;z-index:30;background:rgba(8,9,11,.92);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding:11px 0}
+  .filterbar .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip{all:unset;cursor:pointer;font-size:12px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;
+    color:var(--dim);transition:.2s;white-space:nowrap}
+  .chip:hover{border-color:var(--line2);color:var(--ink)}
+  .chip.on{background:rgba(37,208,160,.14);border-color:rgba(37,208,160,.5);color:#9df0d5}
+  .chip .n{font-family:var(--mono);opacity:.55;margin-left:5px;font-size:10.5px}
+  .filterbar .hint{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--dim2);letter-spacing:.08em}
+
+  /* ---------- 板块 ---------- */
+  main{padding:22px 0 80px}
+  .board{padding-top:54px}
+  .board-head{display:flex;align-items:flex-end;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--line2);margin-bottom:6px}
+  .board-no{font-family:var(--mono);font-size:13px;color:var(--green);letter-spacing:.14em;padding-bottom:8px}
+  .board-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;font-weight:660}
+  .board-head p{color:var(--dim2);font-size:12.5px;padding-bottom:7px}
+  .board-count{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .board-count b{color:var(--ink);font-weight:600}
+
+  .cat{padding-top:34px}
+  .cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .cat-head .no{font-family:var(--mono);font-size:10.5px;color:var(--dim2);letter-spacing:.1em}
+  .cat-head h3{font-size:15px;font-weight:600;letter-spacing:.01em}
+  .cat-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .cat-head .cnt{font-family:var(--mono);font-size:10.5px;color:var(--dim2)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:10px}
+  .card{position:relative;display:flex;flex-direction:column;gap:8px;padding:15px 16px 13px;
+    background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s,background .28s}
+  .card::after{content:"";position:absolute;inset:0;border-radius:11px;pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+  .card:hover{transform:translateY(-3px);border-color:rgba(37,208,160,.42);background:#12161a}
+  .card:hover .go{color:var(--green);transform:translateX(2px)}
+  .card:hover .idx{color:var(--green)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .idx{font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.08em;transition:.28s}
+  .card h4{font-size:14.5px;font-weight:600;line-height:1.35;letter-spacing:.005em;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .card p{font-size:12px;color:var(--dim);line-height:1.55;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:37px}
+  .go{margin-top:2px;font-family:var(--mono);font-size:10px;color:var(--dim2);letter-spacing:.08em;transition:.28s}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+  .t-free{background:rgba(37,208,160,.12);color:#7fe6c6;border:1px solid rgba(37,208,160,.24)}
+  .t-paid{background:rgba(240,182,74,.11);color:#f0c884;border:1px solid rgba(240,182,74,.24)}
+  .t-oss{background:rgba(143,140,240,.12);color:#b3b0f7;border:1px solid rgba(143,140,240,.26)}
+
+  /* ---------- 下载路径表 ---------- */
+  .dlbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:26px 0 14px}
+  .dlbar .note{font-size:12px;color:var(--dim2);margin-left:auto;font-family:var(--mono)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  thead th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim2);font-weight:400;padding:10px 12px;border-bottom:1px solid var(--line2);position:sticky;top:104px;
+    background:rgba(8,9,11,.95);backdrop-filter:blur(10px);z-index:5}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:hover{background:rgba(255,255,255,.024)}
+  tbody td.name a{font-weight:560}
+  tbody td.name a:hover{color:var(--green)}
+  .mono{font-family:var(--mono);font-size:10.5px;color:var(--dim2);letter-spacing:.05em}
+  .path{color:var(--dim);font-size:11.5px}
+  .open{font-family:var(--mono);font-size:10px;color:var(--dim2);border:1px solid var(--line);border-radius:5px;
+    padding:3px 8px;white-space:nowrap;transition:.2s}
+  .open:hover{border-color:var(--green);color:var(--green)}
+
+  .empty{padding:80px 0;text-align:center;color:var(--dim2);font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+  .hidden{display:none!important}
+
+  /* ---------- 页脚 ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0 60px;background:var(--bg2)}
+  footer h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2);margin-bottom:16px}
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .note-item{border-left:1px solid var(--line2);padding-left:13px;font-size:12px;color:var(--dim);line-height:1.65}
+  .note-item b{color:var(--ink);font-weight:600}
+  .foot-end{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--dim2);letter-spacing:.08em}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .card{transition:none}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .top-in{padding:10px 18px}
+    .search{order:3;max-width:none;flex-basis:100%;margin-left:0}
+    .filterbar{top:0;position:static}
+    .filterbar .hint{display:none}
+    .cat-head .rule{display:none}
+    .grid{grid-template-columns:1fr 1fr;gap:8px}
+    .card{padding:12px 12px 11px}
+    .card h4{font-size:13px}
+    .card p{font-size:11px;min-height:34px;-webkit-line-clamp:2}
+    header.hero{padding:48px 0 30px}
+    .stats{gap:26px}
+    thead{display:none}
+    tbody td{display:block;border:0;padding:2px 0}
+    tbody tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}
+    tbody td.path{color:var(--dim2)}
+    tbody td.open-cell{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <a class="brand" href="#top"><i></i>绘画资源全集 <small>238 sites</small></a>
+    <nav class="tabs" role="tablist">
+      <button id="tab-nav" class="on" role="tab">导航</button>
+      <button id="tab-dl" role="tab">下载路径</button>
+    </nav>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="q" type="search" placeholder="搜索资源、站点或关键词…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Drawing &amp; Asset Resource Archive</div>
+    <h1>绘画资源全集<br><em>238 个站点与仓库</em></h1>
+    <p class="lede">从灵感、参考、图库到模型、笔刷、字体与教程。按「软件工具 / 素材图库 / 其他」三板块 14 细类归位，每条标注授权与获取入口。</p>
+    <div class="stats">
+      <div class="stat"><b>238</b><span>资源条目</span></div>
+      <div class="stat"><b>14</b><span>细分分类</span></div>
+      <div class="stat"><b>03</b><span>板块</span></div>
+      <div class="stat"><b id="stat-direct">33</b><span>可直链下载</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="filterbar">
+  <div class="wrap">
+    <button class="chip on" data-filter="all">全部<span class="n" id="c-all">238</span></button>
+    <button class="chip" data-filter="free">免费<span class="n" id="c-free">0</span></button>
+    <button class="chip" data-filter="paid">付费<span class="n" id="c-paid">0</span></button>
+    <button class="chip" data-filter="oss">开源<span class="n" id="c-oss">0</span></button>
+    <span class="hint">/ 聚焦搜索 · ESC 清空</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div id="view-nav"></div>
+    <div id="view-dl" class="hidden">
+      <div class="dlbar">
+        <button class="chip on" id="dl-only">只看有文件可下载</button>
+        <span class="note" id="dl-count"></span>
+      </div>
+      <div id="dl-table"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h5>授权与使用提醒</h5>
+    <div class="notes">
+      <div class="note-item"><b>免费图库</b>：可商用不等于可转售。禁止把原图打包、印刷成商品或作为素材库二次分发。</div>
+      <div class="note-item"><b>博物馆 Open Access</b>：需逐件查看许可，署名要求、是否允许商用常有差异。</div>
+      <div class="note-item"><b>模型权重</b>：FLUX.1 dev 仅限非商用；Qwen-Image、Z-Image 为 Apache 2.0 可商用。</div>
+      <div class="note-item"><b>国内素材站</b>：标「免费下载」多为个人学习授权，商业项目需单独购买授权。</div>
+    </div>
+    <div class="foot-end">
+      <span>绘画资源全集 / 238 条 · 14 类 · 3 板块</span>
+      <span>站点改版时请退回官网首页</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const BOARDS = [
+  {id:'sw',    no:'01', name:'软件・工具', desc:'要安装、要跑起来、要出图的东西', range:'83'},
+  {id:'mat',   no:'02', name:'素材・图库', desc:'能直接拖进画布的图像、字体、模型文件', range:'110'},
+  {id:'other', no:'03', name:'其他', desc:'看不见文件，但决定方向与审美上限', range:'45'}
+];
+
+const CATS = [
+  {id:'ai',      b:'sw',    name:'AI 在线平台',     note:'云端生成，本身无文件可下'},
+  {id:'repo',    b:'sw',    name:'开源仓库',       note:'GitHub 项目与工作流节点'},
+  {id:'model',   b:'sw',    name:'模型权重',       note:'Checkpoint / LoRA / ControlNet'},
+  {id:'soft',    b:'sw',    name:'绘画与 3D 软件',  note:'位图、矢量、三维与后期'},
+  {id:'stock',   b:'mat',   name:'免费可商用图库',  note:'CC0 与自有许可的高清图'},
+  {id:'museum',  b:'mat',   name:'博物馆馆藏',     note:'Open Access 与公共版权'},
+  {id:'pose',    b:'mat',   name:'人体写生参考',    note:'动态、姿势与解剖参考'},
+  {id:'texture', b:'mat',   name:'材质纹理笔刷',    note:'PBR 贴图、HDRI、笔刷包'},
+  {id:'icon',    b:'mat',   name:'图标矢量',       note:'SVG 图标与插画素材'},
+  {id:'font',    b:'mat',   name:'字体',           note:'中英文字族与开源字库'},
+  {id:'paid',    b:'mat',   name:'付费素材',       note:'商业授权图库与 3D 资产'},
+  {id:'inspire', b:'other', name:'灵感社区',       note:'作品集与风格参考'},
+  {id:'color',   b:'other', name:'配色与色彩',     note:'调色板生成与色彩理论'},
+  {id:'learn',   b:'other', name:'教程课程',       note:'系统课与官方文档'}
+];
+
+const DATA = [
+  /* ---------- 01-1 AI 在线平台 24 ---------- */
+  {c:'ai',n:'Midjourney',u:'https://www.midjourney.com',d:'文生图质感天花板，网页与 Discord 双入口',t:'paid',g:'在线生成'},
+  {c:'ai',n:'Stable Diffusion 官方',u:'https://stability.ai',d:'SD 系列模型发布与在线试玩入口',t:'free',g:'在线生成'},
+  {c:'ai',n:'Leonardo.Ai',u:'https://leonardo.ai',d:'游戏与概念美术风格模型最全',t:'free',g:'在线生成'},
+  {c:'ai',n:'Playground',u:'https://playground.com',d:'画布式编辑，实时涂抹重绘',t:'free',g:'在线生成'},
+  {c:'ai',n:'Adobe Firefly',u:'https://firefly.adobe.com',d:'商用安全的生成模型，内嵌 PS',t:'paid',g:'在线生成'},
+  {c:'ai',n:'Ideogram',u:'https://ideogram.ai',d:'文字排版最准的文生图模型',t:'free',g:'在线生成'},
+  {c:'ai',n:'Krea',u:'https://www.krea.ai',d:'实时生成与增强放大的工作台',t:'free',g:'在线生成'},
+  {c:'ai',n:'Recraft',u:'https://www.recraft.ai',d:'矢量插画与品牌风格生成',t:'free',g:'在线生成'},
+  {c:'ai',n:'NightCafe',u:'https://creator.nightcafe.studio',d:'多模型聚合与社区挑战赛',t:'free',g:'在线生成'},
+  {c:'ai',n:'Civitai',u:'https://civitai.com',d:'最大的模型与 LoRA 集市，可在线出图',t:'free',g:'需登录'},
+  {c:'ai',n:'LiblibAI 哩布',u:'https://www.liblib.art',d:'国内最大 SD 模型社区与在线工作流',t:'free',g:'需登录'},
+  {c:'ai',n:'SeaArt',u:'https://www.seaart.ai',d:'模型丰富，工作流直接在浏览器跑',t:'free',g:'在线生成'},
+  {c:'ai',n:'Tensor.Art',u:'https://tensor.art',d:'在线 ComfyUI 与模型托管',t:'free',g:'需登录'},
+  {c:'ai',n:'即梦 AI',u:'https://jimeng.jianying.com',d:'字节系文生图与图生视频',t:'free',g:'在线生成'},
+  {c:'ai',n:'通义万相',u:'https://tongyi.aliyun.com/wanxiang',d:'阿里文生图与风格化改写',t:'free',g:'在线生成'},
+  {c:'ai',n:'文心一格',u:'https://yige.baidu.com',d:'百度 AI 绘画，中文提示友好',t:'free',g:'在线生成'},
+  {c:'ai',n:'可灵 AI',u:'https://klingai.kuaishou.com',d:'快手图像与视频生成',t:'free',g:'在线生成'},
+  {c:'ai',n:'无界 AI',u:'https://www.wujieai.com',d:'国内模型集市，提供商用授权',t:'paid',g:'在线生成'},
+  {c:'ai',n:'堆友 D.Design',u:'https://d.design',d:'阿里 3D 与 AI 素材社区',t:'free',g:'在线生成'},
+  {c:'ai',n:'Clipdrop',u:'https://clipdrop.co',d:'去背、扩图、清理一站式',t:'free',g:'在线生成'},
+  {c:'ai',n:'Runway',u:'https://runwayml.com',d:'Gen 系列视频与图像工具',t:'paid',g:'在线生成'},
+  {c:'ai',n:'Pika',u:'https://pika.art',d:'图生视频与特效编辑',t:'free',g:'在线生成'},
+  {c:'ai',n:'Freepik AI',u:'https://www.freepik.com/ai/image-generator',d:'图库内置生成器，风格统一',t:'free',g:'在线生成'},
+  {c:'ai',n:'ChatGPT 图像',u:'https://chatgpt.com',d:'对话式出图，局部改图最省事',t:'free',g:'在线生成'},
+
+  /* ---------- 01-2 开源仓库 34 ---------- */
+  {c:'repo',n:'stable-diffusion-webui',u:'https://github.com/AUTOMATIC1111/stable-diffusion-webui',d:'A1111 WebUI，插件生态最全',t:'oss',g:'仓库'},
+  {c:'repo',n:'ComfyUI',u:'https://github.com/comfyanonymous/ComfyUI',d:'节点式工作流，生产环境首选',t:'oss',g:'仓库'},
+  {c:'repo',n:'Stable Diffusion WebUI Forge',u:'https://github.com/lllyasviel/stable-diffusion-webui-forge',d:'显存优化版 WebUI，速度更快',t:'oss',g:'仓库'},
+  {c:'repo',n:'InvokeAI',u:'https://github.com/invoke-ai/InvokeAI',d:'统一画布式创作界面',t:'oss',g:'仓库'},
+  {c:'repo',n:'Fooocus',u:'https://github.com/lllyasviel/Fooocus',d:'零配置出图，提示词要求极低',t:'oss',g:'仓库'},
+  {c:'repo',n:'ControlNet',u:'https://github.com/lllyasviel/ControlNet',d:'结构控制的开山项目与预处理器',t:'oss',g:'仓库'},
+  {c:'repo',n:'sd-webui-controlnet',u:'https://github.com/Mikubill/sd-webui-controlnet',d:'A1111 的 ControlNet 插件',t:'oss',g:'仓库'},
+  {c:'repo',n:'IP-Adapter',u:'https://github.com/tencent-ailab/IP-Adapter',d:'图像提示，风格与人物迁移',t:'oss',g:'仓库'},
+  {c:'repo',n:'AnimateDiff',u:'https://github.com/guoyww/AnimateDiff',d:'把 SD 变成动画生成器',t:'oss',g:'仓库'},
+  {c:'repo',n:'ComfyUI-AnimateDiff-Evolved',u:'https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved',d:'ComfyUI 上的动画节点组',t:'oss',g:'仓库'},
+  {c:'repo',n:'sd-scripts (kohya)',u:'https://github.com/kohya-ss/sd-scripts',d:'LoRA 与 Dreambooth 训练脚本',t:'oss',g:'仓库'},
+  {c:'repo',n:'kohya_ss GUI',u:'https://github.com/bmaltais/kohya_ss',d:'训练脚本的图形界面封装',t:'oss',g:'仓库'},
+  {c:'repo',n:'diffusers',u:'https://github.com/huggingface/diffusers',d:'HuggingFace 扩散模型库',t:'oss',g:'仓库'},
+  {c:'repo',n:'ComfyUI-Manager',u:'https://github.com/ltdrdata/ComfyUI-Manager',d:'节点与模型的一键管理',t:'oss',g:'仓库'},
+  {c:'repo',n:'ComfyUI-Impact-Pack',u:'https://github.com/ltdrdata/ComfyUI-Impact-Pack',d:'检测、修复、细节增强节点集',t:'oss',g:'仓库'},
+  {c:'repo',n:'ComfyUI-Custom-Scripts',u:'https://github.com/pythongosssss/ComfyUI-Custom-Scripts',d:'工作流效率增强脚本',t:'oss',g:'仓库'},
+  {c:'repo',n:'ComfyUI-VideoHelperSuite',u:'https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite',d:'视频载入与合成节点',t:'oss',g:'仓库'},
+  {c:'repo',n:'Real-ESRGAN',u:'https://github.com/xinntao/Real-ESRGAN',d:'通用图像超分与修复',t:'oss',g:'仓库'},
+  {c:'repo',n:'CodeFormer',u:'https://github.com/sczhou/CodeFormer',d:'人脸修复与增强',t:'oss',g:'仓库'},
+  {c:'repo',n:'GFPGAN',u:'https://github.com/TencentARC/GFPGAN',d:'老照片与人脸还原',t:'oss',g:'仓库'},
+  {c:'repo',n:'rembg',u:'https://github.com/danielgatis/rembg',d:'命令行批量去背景',t:'oss',g:'仓库'},
+  {c:'repo',n:'IOPaint',u:'https://github.com/Sanster/IOPaint',d:'擦除、补全与超分的本地工具',t:'oss',g:'仓库'},
+  {c:'repo',n:'Inpaint-Anything',u:'https://github.com/geekyutao/Inpaint-Anything',d:'分割加修复的通用补全',t:'oss',g:'仓库'},
+  {c:'repo',n:'Segment Anything',u:'https://github.com/facebookresearch/segment-anything',d:'万能分割，抠图前置步骤',t:'oss',g:'仓库'},
+  {c:'repo',n:'Krita AI Diffusion',u:'https://github.com/Acly/krita-ai-diffusion',d:'在 Krita 里直接生成与重绘',t:'oss',g:'仓库'},
+  {c:'repo',n:'chaiNNer',u:'https://github.com/chaiNNer-org/chaiNNer',d:'节点式图像处理与放大',t:'oss',g:'仓库'},
+  {c:'repo',n:'Upscayl',u:'https://github.com/upscayl/upscayl',d:'跨平台本地放大客户端',t:'oss',g:'仓库'},
+  {c:'repo',n:'animegan2-pytorch',u:'https://github.com/bryandlee/animegan2-pytorch',d:'照片转动漫风格',t:'oss',g:'仓库'},
+  {c:'repo',n:'FaceFusion',u:'https://github.com/facefusion/facefusion',d:'人脸替换与增强流水线',t:'oss',g:'仓库'},
+  {c:'repo',n:'stable-diffusion.cpp',u:'https://github.com/leejet/stable-diffusion.cpp',d:'纯 C++ 推理，低配机器可跑',t:'oss',g:'仓库'},
+  {c:'repo',n:'Qwen-Image',u:'https://github.com/QwenLM/Qwen-Image',d:'通义图像模型，Apache 2.0',t:'oss',g:'仓库'},
+  {c:'repo',n:'awesome-stable-diffusion',u:'https://github.com/awesome-stable-diffusion/awesome-stable-diffusion',d:'SD 资源与工具总目录',t:'oss',g:'仓库'},
+  {c:'repo',n:'Awesome-Design-Tools',u:'https://github.com/goabstract/Awesome-Design-Tools',d:'设计工具与素材大全',t:'oss',g:'仓库'},
+  {c:'repo',n:'sd-webui-additional-networks',u:'https://github.com/kohya-ss/sd-webui-additional-networks',d:'LoRA 加载与管理插件',t:'oss',g:'仓库'},
+
+  /* ---------- 01-3 模型权重 8 ---------- */
+  {c:'model',n:'FLUX.1 [dev]',u:'https://huggingface.co/black-forest-labs/FLUX.1-dev',d:'画质标杆，仅限非商用',t:'free',g:'仓库'},
+  {c:'model',n:'FLUX.1 [schnell]',u:'https://huggingface.co/black-forest-labs/FLUX.1-schnell',d:'四步出图的蒸馏版，可商用',t:'oss',g:'仓库'},
+  {c:'model',n:'SDXL Base 1.0',u:'https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0',d:'生态最广的 1024 底模',t:'free',g:'仓库'},
+  {c:'model',n:'Stable Diffusion 3.5 Large',u:'https://huggingface.co/stabilityai/stable-diffusion-3.5-large',d:'文字理解与排版提升明显',t:'free',g:'仓库'},
+  {c:'model',n:'Qwen-Image',u:'https://huggingface.co/Qwen/Qwen-Image',d:'中文与长文本渲染强，Apache 2.0',t:'oss',g:'仓库'},
+  {c:'model',n:'Z-Image-Turbo',u:'https://huggingface.co/Tongyi-MAI/Z-Image-Turbo',d:'轻量高速，Apache 2.0 可商用',t:'oss',g:'仓库'},
+  {c:'model',n:'ControlNet v1.1',u:'https://huggingface.co/lllyasviel/ControlNet-v1-1',d:'线稿、深度、姿态全套控制模型',t:'oss',g:'仓库'},
+  {c:'model',n:'Realistic Vision V6.0',u:'https://civitai.com/models/4201/realistic-vision-v60-b1',d:'写实人像最常用的底模之一',t:'free',g:'需登录'},
+
+  /* ---------- 01-4 绘画与 3D 软件 17 ---------- */
+  {c:'soft',n:'Blender',u:'https://www.blender.org',d:'建模、渲染、动画全流程开源',t:'oss',g:'直链'},
+  {c:'soft',n:'Krita',u:'https://krita.org',d:'开源数字绘画，笔刷引擎强',t:'oss',g:'直链'},
+  {c:'soft',n:'GIMP',u:'https://www.gimp.org',d:'开源位图处理与合成',t:'oss',g:'直链'},
+  {c:'soft',n:'Inkscape',u:'https://inkscape.org',d:'开源矢量绘图，替代 Illustrator',t:'oss',g:'直链'},
+  {c:'soft',n:'MyPaint',u:'https://mypaint.app',d:'极简无限画布，纯为手绘',t:'oss',g:'直链'},
+  {c:'soft',n:'Photopea',u:'https://www.photopea.com',d:'浏览器里的 PS，可开 PSD',t:'free',g:'在线生成'},
+  {c:'soft',n:'Photoshop',u:'https://www.adobe.com/products/photoshop.html',d:'行业标准位图与合成',t:'paid',g:'购买'},
+  {c:'soft',n:'Illustrator',u:'https://www.adobe.com/products/illustrator.html',d:'矢量与品牌图形标准工具',t:'paid',g:'购买'},
+  {c:'soft',n:'Clip Studio Paint',u:'https://www.clipstudio.net',d:'漫画与插画专用，分镜顺手',t:'paid',g:'购买'},
+  {c:'soft',n:'Procreate',u:'https://procreate.com',d:'iPad 手绘首选，手感细腻',t:'paid',g:'购买'},
+  {c:'soft',n:'Affinity Photo',u:'https://affinity.serif.com/photo',d:'买断制位图，性价比高',t:'paid',g:'购买'},
+  {c:'soft',n:'Affinity Designer',u:'https://affinity.serif.com/designer',d:'买断制矢量与像素混合',t:'paid',g:'购买'},
+  {c:'soft',n:'Rebelle',u:'https://www.escapemotions.com/products/rebelle',d:'真实水彩与流体模拟',t:'paid',g:'购买'},
+  {c:'soft',n:'Corel Painter',u:'https://www.painterartist.com',d:'传统媒介笔刷最全',t:'paid',g:'购买'},
+  {c:'soft',n:'ZBrush',u:'https://www.maxon.net/zbrush',d:'雕刻高模的行业标准',t:'paid',g:'购买'},
+  {c:'soft',n:'Substance 3D Painter',u:'https://www.adobe.com/products/substance3d-painter.html',d:'PBR 贴图绘制标准流程',t:'paid',g:'购买'},
+  {c:'soft',n:'Paint Tool SAI',u:'https://www.systemax.jp/en/sai/',d:'轻量手绘，线条抖动小',t:'paid',g:'购买'},
+
+  /* ---------- 02-1 免费可商用图库 22 ---------- */
+  {c:'stock',n:'Unsplash',u:'https://unsplash.com',d:'高质感摄影，风格统一偏编辑',t:'free',g:'搜索页'},
+  {c:'stock',n:'Pexels',u:'https://www.pexels.com',d:'照片与视频双库，量最大',t:'free',g:'搜索页'},
+  {c:'stock',n:'Pixabay',u:'https://pixabay.com',d:'图片、插画、视频、音效',t:'free',g:'搜索页'},
+  {c:'stock',n:'Burst',u:'https://burst.shopify.com',d:'电商与生活场景图',t:'free',g:'搜索页'},
+  {c:'stock',n:'Kaboompics',u:'https://kaboompics.com',d:'带配色方案的场景图',t:'free',g:'搜索页'},
+  {c:'stock',n:'Reshot',u:'https://www.reshot.com',d:'非图库感的真实照片',t:'free',g:'搜索页'},
+  {c:'stock',n:'Life of Pix',u:'https://www.lifeofpix.com',d:'风光与建筑为主',t:'free',g:'搜索页'},
+  {c:'stock',n:'ISO Republic',u:'https://isorepublic.com',d:'编辑风与城市题材',t:'free',g:'搜索页'},
+  {c:'stock',n:'StockSnap',u:'https://stocksnap.io',d:'按下载量排序，筛选高效',t:'free',g:'搜索页'},
+  {c:'stock',n:'Gratisography',u:'https://gratisography.com',d:'怪趣创意图，辨识度高',t:'free',g:'搜索页'},
+  {c:'stock',n:'Negative Space',u:'https://negativespace.co',d:'留白构图，适合排版',t:'free',g:'搜索页'},
+  {c:'stock',n:'Picjumbo',u:'https://picjumbo.com',d:'商业场景与产品图',t:'free',g:'搜索页'},
+  {c:'stock',n:'SplitShire',u:'https://www.splitshire.com',d:'电影感与生活方式',t:'free',g:'搜索页'},
+  {c:'stock',n:'Skitterphoto',u:'https://skitterphoto.com',d:'自然与静物细节',t:'free',g:'搜索页'},
+  {c:'stock',n:'Barn Images',u:'https://barnimages.com',d:'极简与质感静物',t:'free',g:'搜索页'},
+  {c:'stock',n:'Rawpixel',u:'https://www.rawpixel.com',d:'公共版权复古图与素材合集',t:'free',g:'需登录'},
+  {c:'stock',n:'PxHere',u:'https://pxhere.com',d:'CC0 图库，分类清晰',t:'free',g:'搜索页'},
+  {c:'stock',n:'FreeImages',u:'https://www.freeimages.com',d:'老牌图库，需看单图许可',t:'free',g:'需登录'},
+  {c:'stock',n:'Public Domain Pictures',u:'https://www.publicdomainpictures.net',d:'公共版权照片与插画',t:'free',g:'搜索页'},
+  {c:'stock',n:'Nappy',u:'https://nappy.co',d:'多元人群与职场场景',t:'free',g:'搜索页'},
+  {c:'stock',n:'Realisticshots',u:'https://realisticshots.com',d:'每周一组实拍照片',t:'free',g:'搜索页'},
+  {c:'stock',n:'Foodiesfeed',u:'https://www.foodiesfeed.com',d:'美食摄影专库',t:'free',g:'搜索页'},
+
+  /* ---------- 02-2 博物馆馆藏 12 ---------- */
+  {c:'museum',n:'The Met Open Access',u:'https://www.metmuseum.org/art/collection',d:'大都会博物馆，40 万件开放图像',t:'free',g:'搜索页'},
+  {c:'museum',n:'Rijksmuseum',u:'https://www.rijksmuseum.nl/en/rijksstudio',d:'荷兰国立博物馆高清名作',t:'free',g:'搜索页'},
+  {c:'museum',n:'Art Institute of Chicago',u:'https://www.artic.edu/collection',d:'芝加哥艺术博物馆，API 开放',t:'free',g:'搜索页'},
+  {c:'museum',n:'Smithsonian Open Access',u:'https://www.si.edu/openaccess',d:'史密森尼 300 万件 CC0 素材',t:'free',g:'搜索页'},
+  {c:'museum',n:'NASA Image Library',u:'https://images.nasa.gov',d:'航天影像与宇宙素材',t:'free',g:'搜索页'},
+  {c:'museum',n:'Library of Congress',u:'https://www.loc.gov/free-to-use/',d:'美国国会图书馆免用图集',t:'free',g:'搜索页'},
+  {c:'museum',n:'NYPL Digital Collections',u:'https://digitalcollections.nypl.org',d:'纽约公共图书馆古籍插画',t:'free',g:'搜索页'},
+  {c:'museum',n:'Getty Open Content',u:'https://www.getty.edu/art/collection',d:'盖蒂博物馆开放内容计划',t:'free',g:'搜索页'},
+  {c:'museum',n:'Europeana',u:'https://www.europeana.eu',d:'欧洲文化遗产聚合检索',t:'free',g:'搜索页'},
+  {c:'museum',n:'Cleveland Museum of Art',u:'https://www.clevelandart.org/art/collection/search',d:'克利夫兰美术馆 CC0 收藏',t:'free',g:'搜索页'},
+  {c:'museum',n:'Walters Art Museum',u:'https://art.thewalters.org',d:'沃尔特斯艺术博物馆',t:'free',g:'搜索页'},
+  {c:'museum',n:'Harvard Art Museums',u:'https://harvardartmuseums.org/collections',d:'哈佛艺术博物馆数字馆藏',t:'free',g:'搜索页'},
+
+  /* ---------- 02-3 人体写生参考 14 ---------- */
+  {c:'pose',n:'Line of Action',u:'https://line-of-action.com',d:'定时速写，姿势与表情库',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Quickposes',u:'https://quickposes.com',d:'按性别与难度随机出题',t:'free',g:'仅浏览'},
+  {c:'pose',n:'SketchDaily',u:'https://www.sketchdaily.io',d:'每日速写挑战与计时器',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Bodies in Motion',u:'https://www.bodiesinmotion.photo',d:'真人高清动态连拍',t:'free',g:'仅浏览'},
+  {c:'pose',n:'AdorkaStock',u:'https://www.adorkastock.com',d:'无版权偏好姿势合集',t:'free',g:'仅浏览'},
+  {c:'pose',n:'SenshiStock',u:'https://senshistock.com',d:'动作与战斗姿势参考',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Jookpub Stock',u:'https://jookpubstock.com',d:'双人互动与生活化姿势',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Figurosity',u:'https://figurosity.com',d:'可旋转 3D 人体模型',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Posemaniacs',u:'https://www.posemaniacs.com',d:'肌肉解剖透视模型',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Proko',u:'https://www.proko.com',d:'解剖与人物课，配参考模型',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Anatomy360',u:'https://anatomy360.info',d:'实拍解剖标本图像库',t:'free',g:'需登录'},
+  {c:'pose',n:'Zygote Body',u:'https://www.zygotebody.com',d:'可分层的人体 3D 解剖',t:'free',g:'仅浏览'},
+  {c:'pose',n:'JustSketchMe',u:'https://justsketch.me',d:'摆姿势出参考，支持透视',t:'free',g:'仅浏览'},
+  {c:'pose',n:'Magic Poser',u:'https://magicposer.com',d:'手机端摆姿与光影参考',t:'free',g:'仅浏览'},
+
+  /* ---------- 02-4 材质纹理笔刷 18 ---------- */
+  {c:'texture',n:'Poly Haven',u:'https://polyhaven.com',d:'CC0 的 HDRI、PBR 贴图与模型',t:'oss',g:'直链'},
+  {c:'texture',n:'ambientCG',u:'https://ambientcg.com',d:'2000 多组 PBR 材质，全部 CC0',t:'oss',g:'直链'},
+  {c:'texture',n:'Textures.com',u:'https://www.textures.com',d:'分类最细的材质库，有免费额度',t:'free',g:'需登录'},
+  {c:'texture',n:'3D Textures',u:'https://3dtextures.me',d:'免费 PBR 材质，更新稳定',t:'free',g:'搜索页'},
+  {c:'texture',n:'Texture Ninja',u:'https://texture.ninja',d:'CC0 平面纹理检索',t:'free',g:'搜索页'},
+  {c:'texture',n:'FreePBR',u:'https://freepbr.com',d:'游戏向 PBR 材质包',t:'free',g:'搜索页'},
+  {c:'texture',n:'Materialize',u:'https://boundingboxsoftware.com/materialize/',d:'单图生成法线、AO 等贴图',t:'oss',g:'直链'},
+  {c:'texture',n:'Krita Brushes',u:'https://krita.org/en/resources/brushes/',d:'官方笔刷包集合',t:'oss',g:'直链'},
+  {c:'texture',n:'Brusheezy',u:'https://www.brusheezy.com',d:'PS 笔刷、图案、样式',t:'free',g:'搜索页'},
+  {c:'texture',n:'DeviantArt Brushes',u:'https://www.deviantart.com/resources/brushes',d:'社区笔刷资源区',t:'free',g:'搜索页'},
+  {c:'texture',n:'CG Bookcase',u:'https://www.cgbookcase.com',d:'CC0 材质与 HDRI',t:'oss',g:'搜索页'},
+  {c:'texture',n:'Sketchfab',u:'https://sketchfab.com',d:'可下载 CC 授权 3D 模型',t:'free',g:'需登录'},
+  {c:'texture',n:'BlenderKit',u:'https://www.blenderkit.com',d:'Blender 内直连的材质模型库',t:'free',g:'需登录'},
+  {c:'texture',n:'HDRMAPS',u:'https://hdrmaps.com',d:'免费 HDRI 环境贴图',t:'free',g:'搜索页'},
+  {c:'texture',n:'NoEmotion HDRs',u:'https://noemotionhdrs.net',d:'高分辨率室内外 HDRI',t:'free',g:'搜索页'},
+  {c:'texture',n:'Texturelib',u:'https://texturelib.com',d:'建筑与自然纹理分类',t:'free',g:'搜索页'},
+  {c:'texture',n:'Lost and Taken',u:'https://lostandtaken.com',d:'胶片质感纹理与叠加层',t:'free',g:'搜索页'},
+  {c:'texture',n:'Subtle Patterns',u:'https://www.toptal.com/designers/subtlepatterns',d:'无缝背景纹理',t:'free',g:'搜索页'},
+
+  /* ---------- 02-5 图标矢量 10 ---------- */
+  {c:'icon',n:'iconfont',u:'https://www.iconfont.cn',d:'阿里图标库，中文项目最常用',t:'free',g:'需登录'},
+  {c:'icon',n:'Flaticon',u:'https://www.flaticon.com',d:'图标数量最大，需署名',t:'free',g:'搜索页'},
+  {c:'icon',n:'Iconfinder',u:'https://www.iconfinder.com',d:'按授权筛选的图标市场',t:'free',g:'搜索页'},
+  {c:'icon',n:'Feather Icons',u:'https://feathericons.com',d:'线性极简图标，MIT',t:'oss',g:'直链'},
+  {c:'icon',n:'Heroicons',u:'https://heroicons.com',d:'Tailwind 官方图标集',t:'oss',g:'直链'},
+  {c:'icon',n:'Lucide',u:'https://lucide.dev',d:'可定制线宽的开源图标',t:'oss',g:'直链'},
+  {c:'icon',n:'Font Awesome',u:'https://fontawesome.com',d:'老牌图标字体，免费版够用',t:'free',g:'直链'},
+  {c:'icon',n:'Material Symbols',u:'https://fonts.google.com/icons',d:'Google 材质图标全量',t:'oss',g:'直链'},
+  {c:'icon',n:'SVGRepo',u:'https://www.svgrepo.com',d:'60 万枚 SVG 图标与插画',t:'free',g:'搜索页'},
+  {c:'icon',n:'unDraw',u:'https://undraw.co',d:'可改主色的扁平插画',t:'free',g:'直链'},
+
+  /* ---------- 02-6 字体 12 ---------- */
+  {c:'font',n:'Google Fonts',u:'https://fonts.google.com',d:'全量开源字族，可直接下包',t:'oss',g:'直链'},
+  {c:'font',n:'思源黑体',u:'https://github.com/adobe-fonts/source-han-sans',d:'中文黑体标准，七字重',t:'oss',g:'仓库'},
+  {c:'font',n:'思源宋体',u:'https://github.com/adobe-fonts/source-han-serif',d:'中文宋体标准，正文首选',t:'oss',g:'仓库'},
+  {c:'font',n:'霞鹜文楷',u:'https://github.com/lxgw/LxgwWenKai',d:'手写感楷体，阅读舒适',t:'oss',g:'仓库'},
+  {c:'font',n:'得意黑 Smiley Sans',u:'https://github.com/atelier-anchor/smiley-sans',d:'倾斜标题字，海报常用',t:'oss',g:'仓库'},
+  {c:'font',n:'阿里巴巴普惠体',u:'https://fonts.alibabagroup.com',d:'免费商用中文字族',t:'free',g:'需登录'},
+  {c:'font',n:'Font Squirrel',u:'https://www.fontsquirrel.com',d:'可商用英文字体筛选',t:'free',g:'搜索页'},
+  {c:'font',n:'DaFont',u:'https://www.dafont.com',d:'装饰字体最全，注意授权',t:'free',g:'直链'},
+  {c:'font',n:'Fontshare',u:'https://www.fontshare.com',d:'印度字厂免费商用字族',t:'free',g:'直链'},
+  {c:'font',n:'站酷字体',u:'https://www.zcool.com.cn/special/zcoolfonts/',d:'站酷系列免费中文字',t:'free',g:'需登录'},
+  {c:'font',n:'The League of Moveable Type',u:'https://www.theleagueofmoveabletype.com',d:'开源排版字族',t:'oss',g:'直链'},
+  {c:'font',n:'Cubic 11 俐方體',u:'https://github.com/ACh-K/Cubic-11',d:'像素风中文点阵字',t:'oss',g:'仓库'},
+
+  /* ---------- 02-7 付费素材 22 ---------- */
+  {c:'paid',n:'Adobe Stock',u:'https://stock.adobe.com',d:'与 CC 生态打通的高端图库',t:'paid',g:'购买'},
+  {c:'paid',n:'Shutterstock',u:'https://www.shutterstock.com',d:'商业图库体量最大',t:'paid',g:'购买'},
+  {c:'paid',n:'Getty Images',u:'https://www.gettyimages.com',d:'新闻与高端商业摄影',t:'paid',g:'购买'},
+  {c:'paid',n:'iStock',u:'https://www.istockphoto.com',d:'Getty 旗下性价比线',t:'paid',g:'购买'},
+  {c:'paid',n:'Envato Elements',u:'https://elements.envato.com',d:'订阅制，模板素材无限下',t:'paid',g:'购买'},
+  {c:'paid',n:'Creative Market',u:'https://creativemarket.com',d:'独立设计师的字体与模板',t:'paid',g:'购买'},
+  {c:'paid',n:'Freepik Premium',u:'https://www.freepik.com',d:'矢量与模板，订阅后可商用',t:'paid',g:'购买'},
+  {c:'paid',n:'Vecteezy',u:'https://www.vecteezy.com',d:'矢量素材与视频模板',t:'paid',g:'购买'},
+  {c:'paid',n:'GraphicRiver',u:'https://graphicriver.net',d:'Envato 单件购买通道',t:'paid',g:'购买'},
+  {c:'paid',n:'站酷海洛',u:'https://www.hellorf.com',d:'国内正版图库，中文授权',t:'paid',g:'购买'},
+  {c:'paid',n:'视觉中国',u:'https://www.vcg.com',d:'国内最大版权图库',t:'paid',g:'购买'},
+  {c:'paid',n:'千图网',u:'https://www.58pic.com',d:'国内模板与素材综合站',t:'paid',g:'购买'},
+  {c:'paid',n:'包图网',u:'https://ibaotu.com',d:'模板、插画与视频素材',t:'paid',g:'购买'},
+  {c:'paid',n:'觅知网',u:'https://www.51miz.com',d:'设计模板与办公素材',t:'paid',g:'购买'},
+  {c:'paid',n:'图怪兽',u:'https://818ps.com',d:'在线可编辑的模板素材',t:'paid',g:'在线生成'},
+  {c:'paid',n:'稿定设计',u:'https://www.gaoding.com',d:'电商与新媒体模板库',t:'paid',g:'在线生成'},
+  {c:'paid',n:'Poliigon',u:'https://www.poliigon.com',d:'影视级 PBR 材质与 HDRI',t:'paid',g:'购买'},
+  {c:'paid',n:'Quixel Megascans',u:'https://quixel.com/megascans',d:'扫描级材质与模型资产',t:'paid',g:'购买'},
+  {c:'paid',n:'Substance 3D Assets',u:'https://substance3d.adobe.com/assets',d:'Adobe 官方材质与参数化资产',t:'paid',g:'购买'},
+  {c:'paid',n:'Unity Asset Store',u:'https://assetstore.unity.com',d:'游戏美术与工具插件',t:'paid',g:'购买'},
+  {c:'paid',n:'Sketchfab Store',u:'https://sketchfab.com/store',d:'可商用 3D 模型商店',t:'paid',g:'购买'},
+  {c:'paid',n:'Motion Array',u:'https://motionarray.com',d:'视频模板、音效与素材包',t:'paid',g:'购买'},
+
+  /* ---------- 03-1 灵感社区 18 ---------- */
+  {c:'inspire',n:'ArtStation',u:'https://www.artstation.com',d:'游戏与影视概念设计主阵地',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Behance',u:'https://www.behance.net',d:'Adobe 旗下综合作品集',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Dribbble',u:'https://dribbble.com',d:'UI 与图形细节参考',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Pinterest',u:'https://www.pinterest.com',d:'图像采集与风格板',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'花瓣',u:'https://huaban.com',d:'国内采集工具与画板',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'站酷 ZCOOL',u:'https://www.zcool.com.cn',d:'国内设计师社区',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Pixiv',u:'https://www.pixiv.net',d:'日系插画与漫画创作社区',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'DeviantArt',u:'https://www.deviantart.com',d:'老牌创作社区，资源区丰富',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'CGSociety',u:'https://cgsociety.org',d:'CG 行业作品与专题',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'涂鸦王国',u:'https://www.poocg.com',d:'国内插画师聚集地',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'GGAC',u:'https://www.ggac.com',d:'CG 艺术赛事与作品库',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'古田路9号',u:'https://www.gtn9.com',d:'品牌与平面设计案例',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Awwwards',u:'https://www.awwwards.com',d:'网页视觉与动效标杆',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Muzli',u:'https://muz.li',d:'设计资讯聚合与灵感推送',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Designspiration',u:'https://www.designspiration.com',d:'按色系检索设计参考',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Cosmos',u:'https://www.cosmos.so',d:'策展式视觉收藏',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Savee',u:'https://savee.it',d:'极简图片板，质感统一',t:'free',g:'仅浏览'},
+  {c:'inspire',n:'Are.na',u:'https://www.are.na',d:'知识型视觉收集与整理',t:'free',g:'仅浏览'},
+
+  /* ---------- 03-2 配色与色彩 11 ---------- */
+  {c:'color',n:'Coolors',u:'https://coolors.co',d:'一键生成与锁定色板',t:'free',g:'在线生成'},
+  {c:'color',n:'Adobe Color',u:'https://color.adobe.com',d:'色轮与可访问性检查',t:'free',g:'在线生成'},
+  {c:'color',n:'Color Hunt',u:'https://colorhunt.co',d:'社区投票的四色方案',t:'free',g:'仅浏览'},
+  {c:'color',n:'Paletton',u:'https://paletton.com',d:'经典配色理论模拟器',t:'free',g:'在线生成'},
+  {c:'color',n:'ColorSpace',u:'https://mycolor.space',d:'单色生成整套配色',t:'free',g:'在线生成'},
+  {c:'color',n:'Khroma',u:'https://www.khroma.co',d:'按偏好训练的 AI 配色',t:'free',g:'在线生成'},
+  {c:'color',n:'Happy Hues',u:'https://www.happyhues.co',d:'场景化配色示范',t:'free',g:'仅浏览'},
+  {c:'color',n:'中国色',u:'http://zhongguose.com',d:'中国传统色名与色值',t:'free',g:'仅浏览'},
+  {c:'color',n:'Color Lisa',u:'https://colorlisa.com',d:'名画提取的配色方案',t:'free',g:'仅浏览'},
+  {c:'color',n:'Picular',u:'https://picular.co',d:'关键词搜颜色',t:'free',g:'在线生成'},
+  {c:'color',n:'ColorDrop',u:'https://colordrop.io',d:'四色搭配灵感流',t:'free',g:'仅浏览'},
+
+  /* ---------- 03-3 教程课程 16 ---------- */
+  {c:'learn',n:'Ctrl+Paint',u:'https://www.ctrlpaint.com',d:'免费数字绘画基础课',t:'free',g:'仅浏览'},
+  {c:'learn',n:'Draw a Box',u:'https://drawabox.com',d:'结构素描与线条训练',t:'free',g:'仅浏览'},
+  {c:'learn',n:'Schoolism',u:'https://www.schoolism.com',d:'行业画师系统课',t:'paid',g:'购买'},
+  {c:'learn',n:'New Masters Academy',u:'https://www.nma.art',d:'传统绘画与解剖长课',t:'paid',g:'购买'},
+  {c:'learn',n:'ArtStation Learning',u:'https://www.artstation.com/learning',d:'免费行业讲座与流程课',t:'free',g:'仅浏览'},
+  {c:'learn',n:'Blender Guru',u:'https://www.youtube.com/@blenderguru',d:'甜甜圈入门系列',t:'free',g:'仅浏览'},
+  {c:'learn',n:'Blender Manual',u:'https://docs.blender.org/manual/en/latest/',d:'官方手册，版本同步',t:'oss',g:'仅浏览'},
+  {c:'learn',n:'Krita Manual',u:'https://docs.krita.org',d:'官方文档与笔刷原理',t:'oss',g:'仅浏览'},
+  {c:'learn',n:'Photoshop 官方教程',u:'https://helpx.adobe.com/photoshop/tutorials.html',d:'功能级操作短片',t:'free',g:'仅浏览'},
+  {c:'learn',n:'Bilibili 绘画区',u:'https://www.bilibili.com',d:'国内最全免费绘画教程',t:'free',g:'仅浏览'},
+  {c:'learn',n:'轻微课',u:'https://www.qingwk.com',d:'国内插画系统班',t:'paid',g:'购买'},
+  {c:'learn',n:'名动漫',u:'https://www.mingdongman.com',d:'原画与漫画培训',t:'paid',g:'购买'},
+  {c:'learn',n:'Domestika',u:'https://www.domestika.org',d:'创意人短课，西语起家',t:'paid',g:'购买'},
+  {c:'learn',n:'Skillshare',u:'https://www.skillshare.com',d:'订阅制创作课',t:'paid',g:'购买'},
+  {c:'learn',n:'Coursera 艺术',u:'https://www.coursera.org',d:'院校体系的艺术课程',t:'free',g:'仅浏览'},
+  {c:'learn',n:'FZD School',u:'https://fzdschool.com',d:'概念设计行业方法课',t:'free',g:'仅浏览'}
+];
+</script>
+<script>
+(function(){
+  var state = {tab:'nav', filter:'all', q:'', dlOnly:true};
+  var G_LABEL = {'直链':'直链下载','搜索页':'搜索页','仓库':'仓库 / API','需登录':'需登录','购买':'购买后下载','在线生成':'在线生成','仅浏览':'仅浏览'};
+  var T_LABEL = {free:'免费', paid:'付费', oss:'开源'};
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function match(it){
+    if(state.filter!=='all' && it.t!==state.filter) return false;
+    if(!state.q) return true;
+    var q = state.q.toLowerCase();
+    return (it.n+' '+it.d+' '+it.u+' '+(G_LABEL[it.g]||'')).toLowerCase().indexOf(q) > -1;
+  }
+  function catById(id){for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return null;}
+
+  /* 全量编号：按分类顺序铺开 */
+  var order = CATS.map(function(c){return c.id;});
+  var flat = [];
+  order.forEach(function(cid){
+    DATA.forEach(function(it){ if(it.c===cid) flat.push(it); });
+  });
+  flat.forEach(function(it,i){ it._no = String(i+1).padStart(3,'0'); });
+
+  /* 统计 */
+  var counts = {all:DATA.length, free:0, paid:0, oss:0};
+  DATA.forEach(function(it){counts[it.t]++;});
+  document.getElementById('c-all').textContent = counts.all;
+  document.getElementById('c-free').textContent = counts.free;
+  document.getElementById('c-paid').textContent = counts.paid;
+  document.getElementById('c-oss').textContent = counts.oss;
+  document.getElementById('stat-direct').textContent = DATA.filter(function(it){return it.g==='直链';}).length;
+
+  /* 导航视图 */
+  var navHTML = BOARDS.map(function(b){
+    var cats = CATS.filter(function(c){return c.b===b.id;});
+    var total = 0;
+    cats.forEach(function(c){ DATA.forEach(function(it){ if(it.c===c.id) total++; }); });
+    var body = cats.map(function(c){
+      var items = flat.filter(function(it){return it.c===c.id && match(it);});
+      if(!items.length) return '';
+      return '<section class="cat reveal" data-cat="'+c.id+'">'+
+        '<div class="cat-head"><span class="no">'+b.no+'.'+(cats.indexOf(c)+1)+'</span>'+
+        '<h3>'+c.name+'</h3><span class="rule"></span>'+
+        '<span class="cnt" data-cnt="'+c.id+'">'+items.length+' / '+flat.filter(function(it){return it.c===c.id;}).length+'</span></div>'+
+        '<div class="grid">'+items.map(function(it){
+          return '<a class="card" href="'+it.u+'" target="_blank" rel="noopener noreferrer">'+
+            '<div class="card-top"><span class="idx">'+it._no+'</span>'+
+            '<span class="tag t-'+it.t+'">'+T_LABEL[it.t]+'</span></div>'+
+            '<h4>'+esc(it.n)+'</h4><p>'+esc(it.d)+'</p>'+
+            '<span class="go">'+G_LABEL[it.g]+' ↗</span></a>';
+        }).join('')+'</div></section>';
+    }).join('');
+    if(!body) return '';
+    return '<section class="board reveal" data-board="'+b.id+'">'+
+      '<div class="board-head"><span class="board-no">'+b.no+'</span><h2>'+b.name+'</h2>'+
+      '<p>'+b.desc+'</p><span class="board-count"><b data-bcnt="'+b.id+'">'+total+'</b> 条</span></div>'+body+'</section>';
+  }).join('');
+
+  document.getElementById('view-nav').innerHTML = navHTML || '<div class="empty">没有匹配的资源</div>';
+
+  /* 下载路径视图 */
+  var dlBody = flat.map(function(it){
+    var cat = catById(it.c);
+    var board = BOARDS.filter(function(b){return b.id===cat.b;})[0];
+    return '<tr data-cat="'+it.c+'" data-g="'+it.g+'" data-t="'+it.t+'" data-search="'+(esc(it.n)+' '+esc(it.d)+' '+esc(it.u)+' '+cat.name).toLowerCase()+'">'+
+      '<td class="mono">'+it._no+'</td>'+
+      '<td class="name"><a href="'+it.u+'" target="_blank" rel="noopener noreferrer">'+esc(it.n)+'</a></td>'+
+      '<td class="path">'+board.no+' · '+cat.name+'</td>'+
+      '<td><span class="tag t-'+it.t+'">'+T_LABEL[it.t]+'</span></td>'+
+      '<td class="path">'+G_LABEL[it.g]+'</td>'+
+      '<td class="open-cell"><a class="open" href="'+it.u+'" target="_blank" rel="noopener noreferrer">打开 ↗</a></td></tr>';
+  }).join('');
+
+  document.getElementById('dl-table').innerHTML =
+    '<table><thead><tr><th>编号</th><th>资源</th><th>分类</th><th>授权</th><th>获取方式</th><th></th></tr></thead>'+
+    '<tbody>'+dlBody+'</tbody></table>';
+
+  function refreshDL(){
+    var rows = document.querySelectorAll('#dl-table tbody tr');
+    var n = 0;
+    rows.forEach(function(tr){
+      var g = tr.getAttribute('data-g');
+      var hasFile = (g==='直链'||g==='搜索页'||g==='仓库');
+      var ok = (!state.dlOnly || hasFile) && match({
+        n:tr.querySelector('.name a').textContent,
+        d:'', u:tr.querySelector('.name a').getAttribute('href'),
+        g:g, t:tr.getAttribute('data-t')
+      }) && (state.q ? tr.getAttribute('data-search').indexOf(state.q.toLowerCase())>-1 : true);
+      tr.classList.toggle('hidden', !ok);
+      if(ok) n++;
+    });
+    document.getElementById('dl-count').textContent = n + ' / ' + rows.length + ' 条';
+  }
+
+  /* 交互 */
+  var tabNav = document.getElementById('tab-nav'), tabDl = document.getElementById('tab-dl');
+  function setTab(t){
+    state.tab = t;
+    tabNav.classList.toggle('on', t==='nav');
+    tabDl.classList.toggle('on', t==='dl');
+    document.getElementById('view-nav').classList.toggle('hidden', t!=='nav');
+    document.getElementById('view-dl').classList.toggle('hidden', t!=='dl');
+    if(t==='dl') refreshDL();
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  tabNav.addEventListener('click', function(){setTab('nav');});
+  tabDl.addEventListener('click', function(){setTab('dl');});
+
+  document.querySelectorAll('.chip[data-filter]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.chip[data-filter]').forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      state.filter = btn.getAttribute('data-filter');
+      renderNav();
+      refreshDL();
+    });
+  });
+
+  var qEl = document.getElementById('q');
+  var timer;
+  qEl.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      state.q = qEl.value.trim();
+      renderNav();
+      refreshDL();
+    }, 90);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='/' && document.activeElement!==qEl){e.preventDefault();qEl.focus();}
+    if(e.key==='Escape' && document.activeElement===qEl){qEl.value='';state.q='';renderNav();refreshDL();qEl.blur();}
+  });
+
+  document.getElementById('dl-only').addEventListener('click', function(){
+    state.dlOnly = !state.dlOnly;
+    this.classList.toggle('on', state.dlOnly);
+    refreshDL();
+  });
+
+  /* 重新渲染导航（受筛选与搜索影响） */
+  function renderNav(){
+    var host = document.getElementById('view-nav');
+    var any = 0;
+    BOARDS.forEach(function(b){
+      var boardEl = host.querySelector('.board[data-board="'+b.id+'"]');
+      var cats = CATS.filter(function(c){return c.b===b.id;});
+      var visible = 0;
+      cats.forEach(function(c){
+        var sec = host.querySelector('.cat[data-cat="'+c.id+'"]');
+        if(!sec) return;
+        var items = flat.filter(function(it){return it.c===c.id && match(it);});
+        var grid = sec.querySelector('.grid');
+        grid.innerHTML = items.map(function(it){
+          return '<a class="card" href="'+it.u+'" target="_blank" rel="noopener noreferrer">'+
+            '<div class="card-top"><span class="idx">'+it._no+'</span>'+
+            '<span class="tag t-'+it.t+'">'+T_LABEL[it.t]+'</span></div>'+
+            '<h4>'+esc(it.n)+'</h4><p>'+esc(it.d)+'</p>'+
+            '<span class="go">'+G_LABEL[it.g]+' ↗</span></a>';
+        }).join('');
+        sec.classList.toggle('hidden', !items.length);
+        var cnt = sec.querySelector('[data-cnt]');
+        if(cnt) cnt.textContent = items.length + ' / ' + flat.filter(function(it){return it.c===c.id;}).length;
+        if(items.length) visible++;
+      });
+      if(boardEl) boardEl.classList.toggle('hidden', !visible);
+      any += visible;
+    });
+    var emptyEl = host.querySelector('.empty');
+    if(!any && !emptyEl){
+      var d = document.createElement('div');
+      d.className='empty'; d.textContent='没有匹配的资源';
+      host.appendChild(d);
+    } else if(any && emptyEl){ emptyEl.remove(); }
+  }
+
+  /* 滚动显现 */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  refreshDL();
+})();
+</script>
+</body>
+</html>
